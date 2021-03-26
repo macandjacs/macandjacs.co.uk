@@ -1,0 +1,17 @@
+{
+  "name": "mac-and-jacs",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "serve": "vite preview"
+  },
+  "devDependencies": {
+    "autoprefixer": "10.2.5",
+    "postcss": "8.2.8",
+    "postcss-cli": "8.3.1",
+    "postcss-import": "^14.0.0",
+    "tailwindcss": "2.0.4",
+    "vite": "2.1.3"
+  }
+}
