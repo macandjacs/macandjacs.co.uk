@@ -1,6 +1,7 @@
 const defaultTheme = require('tailwindcss/defaultTheme');
 
 const config = {
+  plugins: [require('@tailwindcss/aspect-ratio')],
   purge: ['./src/index.html'],
   theme: {
     extend: {
@@ -14,4 +15,4 @@ const config = {
   }
 };
 
-return config;
+module.exports = config;
