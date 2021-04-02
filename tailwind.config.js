@@ -1,7 +1,7 @@
 const defaultTheme = require('tailwindcss/defaultTheme');
 
 const config = {
-  plugins: [require('@tailwindcss/aspect-ratio')],
+  plugins: [require('@tailwindcss/aspect-ratio'), require('@tailwindcss/typography')],
   purge: ['./src/index.html'],
   theme: {
     extend: {

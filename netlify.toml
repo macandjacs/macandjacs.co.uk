@@ -1,7 +1,18 @@
-[build]
-  command = "yarn build"
-  functions = "serverless-functions"
 [[redirects]]
   from = "/api/*"
   to = "/.netlify/functions/:splat"
   status = 200
+
+[[redirects]]
+  from = "/*"
+  status = 200
+  to = "/src/index.html"
+
+[build]
+  command = "yarn build"
+  environment = {NODE_VERSION = '15'}
+  publish = "dist"
+  functions = "serverless-functions"
+
+[dev]
+autoLaunch = false

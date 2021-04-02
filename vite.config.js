@@ -6,6 +6,21 @@ const config = {
   build: {
     emptyOutDir: true,
     outDir: '../dist'
+  },
+  resolve: {
+    alias: {
+      '@': `${__dirname}/src`
+    }
+  },
+  server: {
+    open: true,
+    proxy: {
+      '/api': {
+        target: 'http://localhost:8888/.netlify/serverless-functions',
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/api/, '')
+      }
+    }
   }
 };
 
