@@ -2,7 +2,7 @@ const defaultTheme = require('tailwindcss/defaultTheme');
 
 const config = {
   plugins: [require('@tailwindcss/aspect-ratio'), require('@tailwindcss/typography')],
-  purge: ['./src/index.html'],
+  purge: ['./site/src/index.html'],
   theme: {
     extend: {
       // https://maketintsandshades.com/
