@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Mac &amp; Jac's</title>
     <link rel="stylesheet" href="https://rsms.me/inter/inter.css" />
@@ -10,7 +10,7 @@
   </head>
   <body>
     <!-- banner -->
-    <div class="mx-auto py-3 bg-primary-700 text-center">
+    <div class="mx-auto py-3 bg-primary-400 text-center">
       <p class="font-medium text-white">
         <strong class="hidden sm:inline">We're open!</strong>
         <span>Friday, Saturday &amp; Monday 10-4.</span>
@@ -21,10 +21,10 @@
     <!-- header -->
     <div class="px-4 sm:px-6 max-w-7xl mx-auto">
       <div class="flex justify-between items-center border-b-2 border-gray-100 py-6 md:justify-start md:space-x-10">
-        <div class="flex flex-grow justify-start lg:w-0">
-          <a href="/">
+        <div class="flex flex-grow justify-start self-start lg:w-0">
+          <a href="/" class="absolute">
             <span class="sr-only">Mac &amp; Jac's</span>
-            <img class="h-12 w-auto sm:h-16" src="/assets/images/logo.png" alt="" />
+            <img class="w-auto h-20" src="/assets/images/logo.svg" alt="" />
           </a>
         </div>
         <div class="flex items-center justify-end md:flex-1 lg:w-0">
@@ -33,7 +33,7 @@
           >
           <a
             href="#"
-            class="ml-8 whitespace-nowrap inline-flex items-center justify-center px-4 py-2 border border-transparent rounded-md shadow-sm text-base font-medium text-white bg-primary-800 hover:bg-primary-700"
+            class="ml-8 whitespace-nowrap inline-flex items-center justify-center px-4 py-2 border border-transparent rounded-md shadow-sm text-base font-medium text-white bg-primary-500 hover:bg-primary-700"
           >
             Menu
           </a>
@@ -44,7 +44,7 @@
     <!-- header section -->
     <div class="py-16 px-4 sm:py-24 sm:px-6 lg:px-8">
       <div class="text-center">
-        <h2 class="text-base font-semibold text-primary-700 tracking-wide uppercase">For coffee, brunch or lunch</h2>
+        <h2 class="text-base font-semibold text-primary-400 tracking-wide uppercase">For coffee, brunch or lunch</h2>
         <p class="mt-1 text-4xl font-extrabold text-gray-900 sm:text-5xl sm:tracking-tight lg:text-6xl">
           The perfect place to meet
         </p>
@@ -53,6 +53,8 @@
         </p>
       </div>
     </div>
+
+    <div id="instagram"></div>
 
     <!-- logo clouds -->
     <div class="py-12 px-4 sm:px-6 lg:px-8">
@@ -68,7 +70,7 @@
 
     <!-- testimonial -->
     <div class="pt-16 py-16">
-      <div class="pb-16 bg-primary-800">
+      <div class="pb-16 bg-primary-500">
         <div class="relative">
           <div aria-hidden="true" class="absolute inset-x-0 top-0 h-1/2 bg-white"></div>
           <div class="mx-auto max-w-md px-4 sm:max-w-3xl sm:px-6 lg:px-0">
@@ -110,7 +112,7 @@
                 </div>
               </div>
               <footer class="mt-6">
-                <p class="text-base font-medium text-primary-500">Jacky</p>
+                <p class="text-base font-medium text-primary-100">Jacky</p>
               </footer>
             </blockquote>
           </div>
@@ -172,5 +174,7 @@
         </div>
       </div>
     </footer>
+
+    <script type="module" src="/assets/scripts/app.tsx"></script>
   </body>
 </html>

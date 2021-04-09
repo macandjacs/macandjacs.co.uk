@@ -5,19 +5,20 @@ const config = {
   purge: ['./src/index.html'],
   theme: {
     extend: {
+      // https://maketintsandshades.com/
       colors: {
         complementary: '#7759D8',
         monochromatic: '#A9CE30',
-        'primary-50': '#f1f7de',
-        'primary-100': '#eaf3cd',
-        'primary-200': '#ddecac',
-        'primary-300': '#cfe48b',
-        'primary-400': '#c8e07a',
-        'primary-500': '#bad859',
-        'primary-600': '#95ad47',
-        'primary-700': '#82973e',
-        'primary-800': '#4a5624',
-        'primary-900': '#252b12'
+        'primary-50': '#e6efef',
+        'primary-100': '#b4d0d0',
+        'primary-200': '#82b1b1',
+        'primary-300': '#4f9291',
+        'primary-400': '#368281',
+        'primary-500': '#046362',
+        'primary-600': '#034f4e',
+        'primary-700': '#034545',
+        'primary-800': '#023b3b',
+        'primary-900': '#023231'
       },
       fontFamily: {
         sans: ['Inter var', ...defaultTheme.fontFamily.sans]
