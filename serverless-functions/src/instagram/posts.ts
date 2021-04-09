@@ -45,7 +45,7 @@ export async function getPosts({ ig, longLifeToken }: GetPostsProps) {
 
   await github.push({
     files: {
-      'site/static/instagram.json': JSON.stringify(igPosts, null, 2)
+      'site/src/static/instagram.json': JSON.stringify(igPosts, null, 2)
     },
     commit: 'Updated Instagram feed'
   });
