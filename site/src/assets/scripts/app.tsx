@@ -6,27 +6,31 @@ const queryClient = new QueryClient();
 
 interface Post {
   caption: string;
-  image: string;
+  thumbnail: string;
+  url: string;
 }
 
-export function InstagramFeed() {
-  const { isLoading, error, data } = useQuery('instagramFeed', async () => {
-    const igRes = await fetch('http://localhost:8888/api/instagram');
+export function InstagramPosts() {
+  const { isLoading, error, data } = useQuery('instagramPosts', async () => {
+    const igRes = await fetch('/instagram.json');
     return igRes.json();
   });
 
   if (isLoading) {
-    return <p>Loading Instagram feed</p>;
+    return <p>Loading Instagram posts</p>;
   }
 
   if (error) {
-    console.error('Unable to retrieve Instagram feed', error);
+    console.error('Unable to retrieve Instagram posts', error);
     return null;
   }
 
-  const images = data.slice(0, 6).map((post: Post, idx: number) => (
-    <div key={`ig-${idx}`} className="w-40 border-2 border-red-500">
-      <img src={post.image} className="object-none" />
+  for (const [id, post] of Object.entries(data)) {
+  }
+
+  const images = Object.entries<Post>(data).map(([id, post]) => (
+    <div key={`ig-${id}`} className="w-40 border-2 border-red-500">
+      <img src={`data:image/png;base64,${post.thumbnail}`} className="object-none" />
     </div>
   ));
 
@@ -38,6 +42,6 @@ export function InstagramFeed() {
 }
 
 ReactDOM.render(
-  <QueryClientProvider client={queryClient}>{/* <InstagramFeed /> */}</QueryClientProvider>,
+  <QueryClientProvider client={queryClient}>{/* <InstagramPosts /> */}</QueryClientProvider>,
   document.getElementById('instagram')
 );
