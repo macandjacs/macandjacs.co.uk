@@ -5,7 +5,7 @@
     "dev": "concurrently \"yarn dev:vite\" \"yarn dev:netlify\"",
     "dev:netlify": "netlify dev",
     "dev:vite": "vite",
-    "build": "concurrently \"yarn build:functions\" \"build:site\"",
+    "build": "concurrently \"yarn build:functions\" \"yarn build:site\"",
     "build:functions": "netlify-lambda build serverless-functions/src --config ./webpack.serverless-functions.js",
     "build:site": "vite build",
     "serve": "vite preview"
