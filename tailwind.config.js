@@ -1,8 +1,9 @@
 const defaultTheme = require('tailwindcss/defaultTheme');
 
 const config = {
+  // mode: 'jit',
   plugins: [require('@tailwindcss/aspect-ratio'), require('@tailwindcss/typography')],
-  purge: ['./site/src/index.html'],
+  purge: ['./site/src/index.html', './sites/src/scripts/app.tsx'],
   theme: {
     extend: {
       // https://maketintsandshades.com/
@@ -18,7 +19,8 @@ const config = {
         'primary-600': '#034f4e',
         'primary-700': '#034545',
         'primary-800': '#023b3b',
-        'primary-900': '#023231'
+        'primary-900': '#023231',
+        secondary: '#5B4A42'
       },
       fontFamily: {
         sans: ['Inter var', ...defaultTheme.fontFamily.sans]

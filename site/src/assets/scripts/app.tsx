@@ -25,23 +25,22 @@ export function InstagramPosts() {
     return null;
   }
 
-  for (const [id, post] of Object.entries(data)) {
-  }
-
   const images = Object.entries<Post>(data).map(([id, post]) => (
-    <div key={`ig-${id}`} className="w-40 border-2 border-red-500">
-      <img src={`data:image/png;base64,${post.thumbnail}`} className="object-none" />
+    <div key={`ig-${id}`} className="col-auto">
+      <img src={`data:image/png;base64,${post.thumbnail}`} alt="" className="rounded-xl" />
     </div>
   ));
 
   return (
-    <div className="max-w-7xl mx-auto">
-      <div className="grid grid-cols-3 gap-2">{images}</div>
+    <div className="max-w-7xl mx-4 xl:mx-auto mb-8 sm:mb-8">
+      <div className="grid grid-cols-3 sm:grid-cols-6 gap-2 sm:gap-6">{images}</div>
     </div>
   );
 }
 
 ReactDOM.render(
-  <QueryClientProvider client={queryClient}>{/* <InstagramPosts /> */}</QueryClientProvider>,
+  <QueryClientProvider client={queryClient}>
+    <InstagramPosts />
+  </QueryClientProvider>,
   document.getElementById('instagram')
 );

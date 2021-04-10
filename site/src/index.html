@@ -9,43 +9,38 @@
     <link rel="stylesheet" href="/assets/css/style.css" />
   </head>
   <body>
-    <!-- banner -->
-    <div class="mx-auto py-3 bg-primary-400 text-center">
-      <p class="font-medium text-white">
-        <strong class="hidden sm:inline">We're open!</strong>
-        <span>Friday, Saturday &amp; Monday 10-4.</span>
-        <span>Drinks &amp; Food to go</span>
-      </p>
-    </div>
-
     <!-- header -->
-    <div class="px-4 sm:px-6 max-w-7xl mx-auto">
-      <div class="flex justify-between items-center border-b-2 border-gray-100 py-6 md:justify-start md:space-x-10">
-        <div class="flex flex-grow justify-start self-start lg:w-0">
-          <a href="/" class="absolute">
-            <span class="sr-only">Mac &amp; Jac's</span>
-            <img class="w-auto h-20" src="/assets/images/logo.svg" alt="" />
-          </a>
-        </div>
-        <div class="flex items-center justify-end md:flex-1 lg:w-0">
-          <a href="tel:01684573300" class="whitespace-nowrap text-base font-medium text-gray-500 hover:text-gray-900"
-            >01684 573300</a
-          >
-          <a
-            href="#"
-            class="ml-8 whitespace-nowrap inline-flex items-center justify-center px-4 py-2 border border-transparent rounded-md shadow-sm text-base font-medium text-white bg-primary-500 hover:bg-primary-700"
-          >
-            Menu
-          </a>
-        </div>
+    <div class="px-4 sm:px-6 mx-auto max-w-7xl flex justify-between items-center border-b-2 border-gray-100 py-6 gap-2">
+      <a
+        href="tel:01684573300"
+        class="sm:hidden w-full sm:w-auto justify-center align-center whitespace-nowrap inline-flex px-4 py-2 border border-transparent rounded-md shadow-sm text-base font-medium text-primary-700 hover:text-white bg-primary-100 hover:bg-primary-300"
+        >Call Us</a
+      >
+      <div class="hidden sm:flex gap-2 items-center whitespace-nowrap text-base font-medium text-gray-500">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+          <path
+            d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"
+          />
+        </svg>
+        01684 573300
       </div>
+      <a
+        href="#"
+        class="w-full sm:w-auto justify-center align-center whitespace-nowrap inline-flex px-4 py-2 border border-transparent rounded-md shadow-sm text-base font-medium text-white bg-primary-500 hover:bg-primary-700"
+      >
+        Menu
+      </a>
     </div>
 
-    <!-- header section -->
-    <div class="py-16 px-4 sm:py-24 sm:px-6 lg:px-8">
+    <!-- hero -->
+    <div class="py-16 px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-grow items-center justify-center mb-10">
+        <span class="sr-only">Mac &amp; Jac's</span>
+        <img class="w-auto h-24 sm:h-40" src="/assets/images/logo.svg" alt="" />
+      </div>
       <div class="text-center">
-        <h2 class="text-base font-semibold text-primary-400 tracking-wide uppercase">For coffee, brunch or lunch</h2>
-        <p class="mt-1 text-4xl font-extrabold text-gray-900 sm:text-5xl sm:tracking-tight lg:text-6xl">
+        <h2 class="text-base font-semibold text-primary-500 tracking-wide uppercase">For coffee, brunch or lunch</h2>
+        <p class="mt-1 text-4xl font-extrabold text-primary-500 sm:text-5xl sm:tracking-tight lg:text-6xl">
           The perfect place to meet
         </p>
         <p class="max-w-xl mt-5 mx-auto text-xl text-gray-500">
@@ -54,22 +49,31 @@
       </div>
     </div>
 
+    <!-- opening banner -->
+    <div class="flex mb-16">
+      <p
+        class="p-2 rounded-lg bg-secondary shadow-lg sm:px-6 text-center text-white max-w-7xl mx-4 xl:mx-auto justify-self-center"
+      >
+        <strong>We're open!</strong>
+        <span>Friday, Saturday &amp; Monday 10-4.</span>
+        <span>Drinks &amp; Food to go</span>
+      </p>
+    </div>
+
     <div id="instagram"></div>
 
-    <!-- logo clouds -->
-    <div class="py-12 px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-2 gap-8">
-        <div class="flex flex-row-reverse">
-          <img src="/assets/images/lonely-planet.png" alt="Featured by Lonely Planet 2019/2020 Great Britain" />
-        </div>
-        <div class="flex flex-row">
-          <img src="/assets/images/tripadvisor.jpg" alt="2019 Certificate of Excellence - Tripadvisor" />
-        </div>
+    <!-- awards -->
+    <div class="py-12 px-4 sm:px-6 lg:px-8 grid grid-cols-2 gap-4 sm:gap-8">
+      <div class="flex flex-row-reverse h-32 sm:h-auto">
+        <img src="/assets/images/lonely-planet.png" alt="Featured by Lonely Planet 2019/2020 Great Britain" />
+      </div>
+      <div class="flex flex-row h-32 sm:h-auto">
+        <img src="/assets/images/tripadvisor.jpg" alt="2019 Certificate of Excellence - Tripadvisor" />
       </div>
     </div>
 
-    <!-- testimonial -->
-    <div class="pt-16 py-16">
+    <!-- quote -->
+    <div class="pt-16 py-12 sm:py-16">
       <div class="pb-16 bg-primary-500">
         <div class="relative">
           <div aria-hidden="true" class="absolute inset-x-0 top-0 h-1/2 bg-white"></div>
@@ -80,7 +84,7 @@
           </div>
         </div>
         <div class="mt-12">
-          <div class="mx-auto max-w-md px-4 sm:max-w-2xl sm:px-6 lg:px-0">
+          <div class="mx-auto max-w-md px-8 md:px-8 sm:max-w-3xl">
             <blockquote>
               <div>
                 <svg class="h-12 w-12 opacity-25 text-white" fill="currentColor" viewBox="0 0 32 32" aria-hidden="true">
@@ -89,24 +93,24 @@
                   />
                 </svg>
                 <div>
-                  <p class="mt-6 text-xl lg:text-2xl font-medium text-white">
+                  <p class="mt-6 text-l sm:text-xl lg:text-2xl font-medium text-white">
                     Mac &amp; Jac's is an independent caf&eacute;, originally founded in Worcester in 2003. We opened
                     our Malvern Caf&eacute; in 2012 and that's where our sole focus is now.
                   </p>
 
-                  <p class="mt-6 text-xl lg:text-2xl font-medium text-white">
+                  <p class="mt-6 text-l sm:text-xl lg:text-2xl font-medium text-white">
                     Our light &amp; airy Caf&eacute;, in a former butchers shop, is the perfect place to meet for
                     coffee, brunch or lunch. We serve a fantastic range of teas, artisan coffee, and locally sourced
                     food.
                   </p>
 
-                  <p class="mt-6 text-xl lg:text-2xl font-medium text-white">
+                  <p class="mt-6 text-l sm:text-xl lg:text-2xl font-medium text-white">
                     Nestled at the foot of the beautiful Malvern hills, Mac & Jac's is just a two-minute walk from
                     Malvern theatres and on the doorstep of the local shops. Why not combine your visit to the local
                     sights with a specialty coffee and some great tasting food?
                   </p>
 
-                  <p class="mt-6 text-xl lg:text-2xl font-medium text-white">
+                  <p class="mt-6 text-l sm:text-xl lg:text-2xl font-medium text-white">
                     We look forward to welcoming you to Mac &amp; Jac's soon,
                   </p>
                 </div>
@@ -120,7 +124,8 @@
       </div>
     </div>
 
-    <div class="prose lg:prose-xl md:prose-lg px-4 sm:px-6 lg:px-8 mx-auto">
+    <!-- about -->
+    <div class="prose lg:prose-xl md:prose-lg px-8 md:px-0 mx-auto mb-16">
       <p>
         Our fully licensed restaurant serves a fantastic range of teas & artisan coffees, and currently, an all day
         menu. Our foods are sourced from local suppliers and we have options for vegetarians and vegans.
@@ -134,8 +139,109 @@
       </p>
     </div>
 
+    <!-- where to find us -->
+    <div class="relative bg-white pt-16 pb-32 overflow-hidden">
+      <div class="relative">
+        <div class="lg:mx-auto lg:max-w-7xl lg:px-8 lg:grid lg:grid-cols-2 lg:grid-flow-col-dense lg:gap-24">
+          <div class="px-8 max-w-xl mx-auto sm:px-6 lg:py-16 lg:max-w-none lg:mx-0 lg:px-0">
+            <div>
+              <div>
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-6 w-6"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                  />
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                  />
+                </svg>
+              </div>
+              <div class="mt-6">
+                <h2 class="text-3xl font-extrabold tracking-tight text-gray-900">Where to find us</h2>
+                <p class="mt-4 text-lg text-gray-500">MALVERN 23<br />Abbey Road<br />WR14 3ES</p>
+              </div>
+              <div class="mt-8 border-t border-gray-200 pt-6">
+                <div>
+                  <p class="text-base text-gray-500">Family friendly Caf&eacute;. Wheelchair accessible. WIFI</p>
+                  <p class="text-base text-gray-500">Please note that table bookings cannot be taken by email.</p>
+                </div>
+                <div class="mt-8">
+                  <div class="flex space-x-3 items-center">
+                    <div class="flex-shrink-0">
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        class="h-6 w-6"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
+                        />
+                      </svg>
+                    </div>
+                    <a href="tel:01684573300" class="text-base font-medium text-gray-700 hover:text-primary-500"
+                      >01684 573300</a
+                    >
+                  </div>
+                  <div class="flex space-x-3 items-center mt-3">
+                    <div class="flex-shrink-0">
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        class="h-6 w-6"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M5.121 17.804A13.937 13.937 0 0112 16c2.5 0 4.847.655 6.879 1.804M15 10a3 3 0 11-6 0 3 3 0 016 0zm6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                        />
+                      </svg>
+                    </div>
+                    <a
+                      href="mailto:jacky@macandjacs.co.uk"
+                      class="text-base font-medium text-gray-700 hover:text-primary-500"
+                      >jacky@macandjacs.co.uk</a
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="mt-12 sm:mt-16 lg:mt-0">
+            <div class="pl-0 -mr-48 sm:pl-6 md:-mr-16 lg:px-0 lg:m-0 lg:relative lg:h-full">
+              <a href="https://goo.gl/maps/SRD3n6z7tJMBzZDj9">
+                <img
+                  class="w-full sm:rounded-xl shadow-xl ring-1 ring-black ring-opacity-5 lg:absolute lg:left-0 lg:h-full lg:w-auto lg:max-w-none"
+                  src="/assets/images/map.png"
+                  alt="Map of Mac &amp; Jac's, Malvern"
+                />
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- footer -->
-    <footer class="max-w-7xl mx-auto">
+    <footer class="max-w-7xl mx-auto sm:mt-16">
       <div class="py-12 px-4 sm:px-6 md:flex md:items-center md:justify-between lg:px-8">
         <div class="flex justify-center space-x-6 md:order-2">
           <a href="https://www.facebook.com/macandjacs/" class="text-gray-400 hover:text-gray-500">
