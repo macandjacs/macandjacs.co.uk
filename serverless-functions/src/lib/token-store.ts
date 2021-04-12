@@ -9,7 +9,7 @@ interface ReplaceTokenProps {
   token: string;
 }
 
-export async function getToken({ tokenId }: GetTokenProps) {
+export async function getToken({ tokenId }: GetTokenProps): Promise<string | undefined> {
   const { PROJECT_ID: projectId, TOKEN_STORE_API: tokenStoreApi } = process.env;
 
   if (!projectId || !tokenStoreApi) {

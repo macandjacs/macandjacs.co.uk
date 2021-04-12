@@ -9,6 +9,10 @@ interface FetchAccessTokenProps {
   ig: InstagramBasicDisplayApi;
 }
 
+interface HasValidAccessTokenProps {
+  ig: InstagramBasicDisplayApi;
+}
+
 async function cacheAccessToken(longLifeToken: string) {
   const { IG_TOKEN_ID: tokenId } = process.env;
 
@@ -60,5 +64,21 @@ export async function fetchAccessToken({ ig }: FetchAccessTokenProps) {
     return refreshedToken;
   } catch (err) {
     console.error('Unable to fetch or refresh long-life access token', err.message);
+  }
+}
+
+export async function hasValidAccessToken({ ig }: HasValidAccessTokenProps) {
+  try {
+    const { IG_TOKEN_ID: tokenId } = process.env;
+
+    if (!tokenId) {
+      throw new Error('instagram.auth misconfigured: hasValidAccessToken missing env vars');
+    }
+
+    const longLifeToken = await getToken({ tokenId });
+
+    return typeof longLifeToken === 'string';
+  } catch (err) {
+    return false;
   }
 }

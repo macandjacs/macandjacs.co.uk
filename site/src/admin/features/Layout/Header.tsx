@@ -38,16 +38,14 @@ export function Header({ user }: HeaderProps) {
   const actions = user ? <AuthenticatedActions user={user} /> : <NonAuthenticatedActions />;
 
   return (
-    <div className="px-4 sm:px-6 max-w-7xl mx-auto">
-      <div className="flex justify-between items-center border-b-2 border-gray-100 py-6 md:justify-start md:space-x-10">
-        <div className="flex flex-grow justify-start self-start lg:w-0">
-          <a href="/" className="absolute">
-            <span className="sr-only">Mac &amp; Jac's</span>
-            <img className="w-auto h-20" src="/assets/images/logo.svg" alt="" />
-          </a>
-        </div>
-        <div className="flex items-center justify-end md:flex-1 lg:w-0">{actions}</div>
+    <div className="flex justify-between items-center border-b-2 border-gray-100 py-6 md:justify-start md:space-x-10">
+      <div className="flex flex-grow justify-start self-start lg:w-0">
+        <a href="/" className="absolute">
+          <span className="sr-only">Mac &amp; Jac's</span>
+          <img className="w-auto h-20" src="/assets/images/logo.svg" alt="" />
+        </a>
       </div>
+      <div className="flex items-center justify-end md:flex-1 lg:w-0">{actions}</div>
     </div>
   );
 }

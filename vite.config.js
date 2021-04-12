@@ -5,7 +5,13 @@ const config = {
   root: `${__dirname}/site/src`,
   build: {
     emptyOutDir: true,
-    outDir: '../dist'
+    outDir: '../dist',
+    rollupOptions: {
+      input: {
+        main: `${__dirname}/site/src/index.html`,
+        admin: `${__dirname}/site/src/admin/index.html`
+      }
+    }
   },
   publicDir: 'static',
   resolve: {

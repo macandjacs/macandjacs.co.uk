@@ -6,7 +6,7 @@ import { APIGatewayEvent } from 'aws-lambda';
 
 import { getPosts } from './instagram/posts';
 import { isAuthenticated } from './netlify/auth';
-import { authenticate, fetchAccessToken } from './instagram/auth';
+import { authenticate, fetchAccessToken, hasValidAccessToken } from './instagram/auth';
 
 import { NetlifyContext } from './netlify/types';
 
@@ -28,27 +28,48 @@ const headers = {
 };
 
 export async function handler(event: APIGatewayEvent, context: NetlifyContext) {
-  console.log({ isAuthenticated: isAuthenticated({ context }) });
-
-  const { code } = event.queryStringParameters!;
-
-  const longLifeToken = typeof code !== 'undefined' ? await authenticate({ code, ig }) : await fetchAccessToken({ ig });
-
-  if (typeof longLifeToken === 'undefined') {
+  if (!isAuthenticated({ context })) {
     return {
       statusCode: 401,
-      body: JSON.stringify({
-        message: 'Not authenticated with Instagram',
-        data: { authorizationUrl: ig.authorizationUrl }
-      })
+      headers
     };
   }
 
-  const posts = await getPosts({ ig, longLifeToken });
+  if (event.path.includes('/check-token')) {
+    return {
+      statusCode: 200,
+      headers,
+      body: JSON.stringify({ hasValidAccessToken: await hasValidAccessToken({ ig }) })
+    };
+  }
+
+  if (event.path.includes('/refresh')) {
+    const { code } = event.queryStringParameters!;
+
+    const longLifeToken =
+      typeof code !== 'undefined' ? await authenticate({ code, ig }) : await fetchAccessToken({ ig });
+
+    if (typeof longLifeToken === 'undefined') {
+      return {
+        statusCode: 401,
+        body: JSON.stringify({
+          message: 'Not authenticated with Instagram',
+          data: { authorizationUrl: ig.authorizationUrl }
+        })
+      };
+    }
+
+    const posts = await getPosts({ ig, longLifeToken });
+
+    return {
+      statusCode: 200,
+      headers,
+      body: JSON.stringify(posts)
+    };
+  }
 
   return {
-    statusCode: 200,
-    headers,
-    body: JSON.stringify(posts)
+    statusCode: 404,
+    headers
   };
 }
