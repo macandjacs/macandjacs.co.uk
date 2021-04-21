@@ -49,7 +49,7 @@ export async function handler(event: APIGatewayEvent, context: NetlifyContext) {
       await github.push({
         commit: 'Uploaded new menu',
         files: {
-          'site/src/static/menu.pdf': data.toString('binary')
+          'site/src/static/menu.pdf': data.toString('utf-8')
         }
       });
     });

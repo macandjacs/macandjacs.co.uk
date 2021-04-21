@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import ReactDOM from 'react-dom';
 import { QueryClient, QueryClientProvider } from 'react-query';
-import { Header } from './Features/Layout/Header';
+import { Header } from './features/Layout/Header';
 import { Instagram } from './features/Instagram/Instagram';
 
 import netlifyIdentity from 'netlify-identity-widget';
