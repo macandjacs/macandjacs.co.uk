@@ -1,25 +1,52 @@
-import React, { useCallback } from 'react';
+import React, { useCallback, useContext } from 'react';
+import { useMutation } from 'react-query';
 import { useDropzone } from 'react-dropzone';
+import { NetlifyContext } from '../../contexts/netlify';
+
+interface UploadMenuProps {
+  data: FormData;
+  jwt: string;
+}
+
+async function uploadMenu({ data, jwt }: UploadMenuProps) {
+  const response = await fetch('/api/menu', {
+    method: 'PUT',
+    headers: { Authorization: `Bearer ${jwt}` },
+    body: data
+  });
+  return response.ok;
+}
 
 export function CafeMenu() {
-  const onDrop = useCallback((acceptedFiles) => {
-    // Do something with the files
-    console.log(acceptedFiles);
+  const { jwt } = useContext(NetlifyContext);
+  const { mutate, isLoading } = useMutation(uploadMenu);
 
-    const file = acceptedFiles[0];
-    // file.name === file.path, file.size
+  const onDrop = useCallback(
+    (acceptedFiles) => {
+      if (!jwt) return;
 
-    const data = new FormData();
-    data.append('file', file);
+      // Do something with the files
+      console.log(acceptedFiles);
 
-    // http post to api
-  }, []);
+      const file = acceptedFiles[0];
+      // file.name === file.path, file.size
+
+      const data = new FormData();
+      data.append('file', file, 'menu.pdf');
+
+      // http post to api
+      mutate({ jwt, data });
+    },
+    [jwt]
+  );
 
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
     accept: '.pdf',
     maxFiles: 1,
     onDrop
   });
+
+  console.log({ isLoading });
 
   return (
     <div className="bg-white shadow sm:rounded-lg">

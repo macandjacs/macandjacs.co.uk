@@ -3,10 +3,19 @@
   to = "/.netlify/functions/:splat"
   status = 200
 
+[[redirects]]
+  from = "/reviews"
+  to = "/reviews.html"
+  status = 200
+
 [build]
   command = "yarn build"
   publish = "site/dist"
   functions = "serverless-functions/dist"
 
 [dev]
-autoLaunch = false
+  autoLaunch = false
+  command = "yarn dev"
+  framework = "#custom"
+  port = 8888
+  targetPort = 3000
