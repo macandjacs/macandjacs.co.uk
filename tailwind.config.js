@@ -3,12 +3,7 @@ const defaultTheme = require('tailwindcss/defaultTheme');
 const config = {
   // mode: 'jit',
   plugins: [require('@tailwindcss/aspect-ratio'), require('@tailwindcss/typography')],
-  purge: [
-    // './site/src/index.html',
-    // './sites/src/scripts/app.tsx'
-    './site/src/**/*.html',
-    './site/src/**/*.tsx'
-  ],
+  purge: ['./site/src/**/*.html', './site/src/**/*.tsx'],
   theme: {
     extend: {
       // https://maketintsandshades.com/

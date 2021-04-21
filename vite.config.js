@@ -8,8 +8,9 @@ const config = {
     outDir: '../dist',
     rollupOptions: {
       input: {
+        admin: `${__dirname}/site/src/admin/index.html`,
         main: `${__dirname}/site/src/index.html`,
-        admin: `${__dirname}/site/src/admin/index.html`
+        reviews: `${__dirname}/site/src/reviews.html`
       }
     }
   },
