@@ -1,12 +1,21 @@
-import React, { useEffect, useState } from 'react';
+import React, { useContext, useEffect, useState } from 'react';
 import { Transition } from '@headlessui/react';
+import { NotificationContext } from '../contexts/notification';
 
 export function Notification() {
-  const [isVisible, setIsVisible] = useState(true);
+  const { message, setNotificationMessage } = useContext(NotificationContext);
+  const [isVisible, setIsVisible] = useState<boolean>(false);
+
+  useEffect(() => {
+    if (message.trim()) setIsVisible(true);
+  }, [message]);
 
   useEffect(() => {
     if (isVisible) {
-      setTimeout(() => setIsVisible(false), 2500);
+      setTimeout(() => {
+        setIsVisible(false);
+        setNotificationMessage('');
+      }, 2500);
     }
   }, [isVisible]);
 
@@ -45,7 +54,7 @@ export function Notification() {
                 </svg>
               </div>
               <div className="ml-3 w-0 flex-1 pt-0.5">
-                <p className="text-sm font-medium text-gray-900">Successfully saved!</p>
+                <p className="text-sm font-medium text-gray-900">{message}</p>
               </div>
             </div>
           </div>

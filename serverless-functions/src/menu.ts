@@ -1,7 +1,6 @@
 require('dotenv').config();
 
 import { APIGatewayEvent } from 'aws-lambda';
-import Busboy from 'busboy';
 
 import { isAuthenticated } from './netlify/auth';
 import { NetlifyContext } from './netlify/types';
@@ -23,13 +22,6 @@ export async function handler(event: APIGatewayEvent, context: NetlifyContext) {
     };
   }
 
-  if (!isAuthenticated({ context })) {
-    return {
-      statusCode: 401,
-      headers
-    };
-  }
-
   if (!event.body) {
     return {
       statusCode: 400,
@@ -39,24 +31,19 @@ export async function handler(event: APIGatewayEvent, context: NetlifyContext) {
     };
   }
 
-  const busboy = new Busboy({ headers: event.headers });
+  if (!isAuthenticated({ context })) {
+    return {
+      statusCode: 401,
+      headers
+    };
+  }
 
-  busboy.on('file', (fieldname, file, filename, encoding, mimetype) => {
-    file.on('data', async (data: Buffer) => {
-      console.log({ filename, contentType: mimetype });
-      console.log(data);
-
-      await github.push({
-        commit: 'Uploaded new menu',
-        files: {
-          'site/src/static/menu.pdf': data.toString('utf-8')
-        }
-      });
-    });
+  await github.push({
+    commit: 'Uploaded new menu',
+    files: {
+      'site/src/static/menu.b64.pdf': Buffer.from(event.body, 'binary').toString('base64')
+    }
   });
-
-  busboy.write(event.body, 'binary');
-  busboy.end();
 
   return {
     statusCode: 200,
