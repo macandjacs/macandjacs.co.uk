@@ -18,11 +18,11 @@ const config = {
   resolve: {
     alias: {
       '@': `${__dirname}/site/src`,
-      '@serverless': `${__dirname}/serverless-functions/src`
+      '@serverless': `${__dirname}/serverless-functions`
     }
   },
   server: {
-    open: true,
+    open: false,
     proxy: {
       '/api': {
         target: 'http://localhost:8888/api',

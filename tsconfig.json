@@ -3,13 +3,12 @@
     "allowJs": true,
     "baseUrl": "./",
     "esModuleInterop": true,
-    "isolatedModules": true,
     "jsx": "react",
     "module": "esnext",
     "moduleResolution": "node",
     "paths": {
       "@/*": ["site/src/*"],
-      "@serverless/*": ["serverless-functions/src/*"]
+      "@serverless/*": ["serverless-functions/*"]
     },
     "resolveJsonModule": true,
     "strict": true,

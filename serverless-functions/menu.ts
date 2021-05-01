@@ -2,7 +2,7 @@ require('dotenv').config();
 
 import { Handler } from '@netlify/functions';
 
-import { isAuthenticated } from './netlify/auth';
+import { isAuthenticated } from './services/netlify/auth';
 
 import * as github from './lib/github';
 

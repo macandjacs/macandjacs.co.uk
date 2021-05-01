@@ -39,8 +39,6 @@ export function CafeMenu() {
         if (isSuccess) {
           setNotificationMessage('Menu uploaded');
         }
-
-        console.log({ isSuccess });
       };
 
       reader.readAsBinaryString(menu);

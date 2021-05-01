@@ -4,9 +4,9 @@ require('dotenv').config();
 
 import { Handler } from '@netlify/functions';
 
-import { getPosts } from './instagram/posts';
-import { isAuthenticated } from './netlify/auth';
-import { authenticate, fetchAccessToken, hasValidAccessToken } from './instagram/auth';
+import { getPosts } from './services/instagram/posts';
+import { isAuthenticated } from './services/netlify/auth';
+import { authenticate, fetchAccessToken, hasValidAccessToken } from './services/instagram/auth';
 
 const InstagramBasicDisplayApi = require('instagram-basic-display');
 
@@ -26,7 +26,9 @@ const headers = {
 };
 
 export const handler: Handler = async (event, context) => {
-  if (!isAuthenticated(context)) {
+  const isIFTTT = event.path.includes(process.env.IG_IFTTT_ID!);
+
+  if (!isAuthenticated(context) && !isIFTTT) {
     return {
       statusCode: 401,
       headers,
@@ -60,12 +62,14 @@ export const handler: Handler = async (event, context) => {
       };
     }
 
-    const posts = await getPosts({ ig, longLifeToken });
+    await getPosts({ ig, longLifeToken });
 
     return {
       statusCode: 200,
       headers,
-      body: JSON.stringify(posts)
+      body: JSON.stringify({
+        message: 'IG Posts Refreshed'
+      })
     };
   }
 

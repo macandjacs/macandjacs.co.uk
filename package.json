@@ -9,7 +9,8 @@
     "build": "tsc --noEmit && yarn build:menu && yarn build:site",
     "build:menu": "node ./build/menu.mjs",
     "build:site": "vite build",
-    "serve": "vite preview"
+    "serve": "vite preview",
+    "start": "netlify dev"
   },
   "devDependencies": {
     "@babel/preset-env": "7.14.0",

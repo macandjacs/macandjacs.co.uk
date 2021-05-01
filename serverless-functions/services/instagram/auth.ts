@@ -1,4 +1,5 @@
 import { getToken, replaceToken } from '@serverless/lib/token-store';
+import { InstagramUserResponse } from './types';
 
 interface AuthenticateProps {
   code: string;
@@ -54,6 +55,12 @@ export async function fetchAccessToken({ ig }: FetchAccessTokenProps) {
 
     if (!longLifeToken) {
       return;
+    }
+
+    const { username } = (await ig.retrieveUserNode(longLifeToken, 'username')) as InstagramUserResponse;
+
+    if (username !== process.env.IG_USERNAME) {
+      throw new Error(`Trying to update Instagram feed as wrong user: @${username}`);
     }
 
     // refresh existing token

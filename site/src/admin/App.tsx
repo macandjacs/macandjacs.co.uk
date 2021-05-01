@@ -31,7 +31,7 @@ function App() {
 
   useEffect(() => {
     async function checkJwt() {
-      if (!jwt) {
+      if (jwt) {
         setJwt(await netlifyIdentity.refresh());
       }
     }

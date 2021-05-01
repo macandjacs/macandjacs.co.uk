@@ -22,6 +22,11 @@ export interface InstagramImage {
   media_type: 'IMAGE';
 }
 
-export interface InstagramResponse {
+export interface InstagramUserResponse {
+  id: string;
+  username: string;
+}
+
+export interface InstagramMediaResponse {
   data: InstagramMedia[];
 }

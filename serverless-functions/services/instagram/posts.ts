@@ -1,9 +1,9 @@
 import fetch from 'node-fetch';
 import sharp from 'sharp';
 
-import { getFileContents } from '../lib/fs';
-import { InstagramId, InstagramResponse, InstagramVideo } from './types';
-import * as github from '../lib/github';
+import { getFileContents } from '../../lib/fs';
+import { InstagramId, InstagramMediaResponse, InstagramVideo } from './types';
+import * as github from '../../lib/github';
 
 interface GetPostsProps {
   ig: InstagramBasicDisplayApi;
@@ -26,7 +26,7 @@ export async function getPosts({ ig, longLifeToken }: GetPostsProps) {
     longLifeToken,
     MAX_IMAGES,
     'caption,id,media_type,media_url,thumbnail_url'
-  )) as InstagramResponse;
+  )) as InstagramMediaResponse;
 
   const igPosts = getFileContents<Posts>({
     file: `${__dirname}/.cache/instagram.json`
@@ -64,6 +64,8 @@ async function getThumbnail(image: string) {
       fit: sharp.fit.cover,
       position: sharp.strategy.entropy
     })
+    .sharpen()
+    .jpeg({ quality: 100 })
     .toBuffer();
 
   return thumbnail;

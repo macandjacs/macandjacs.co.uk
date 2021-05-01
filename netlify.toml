@@ -11,11 +11,10 @@
 [build]
   command = "yarn build"
   publish = "site/dist"
-  functions = "serverless-functions/dist"
+  functions = "serverless-functions"
 
 [dev]
   autoLaunch = false
-  command = "yarn dev"
-  framework = "#custom"
-  port = 8888
-  targetPort = 3000
+
+[functions]
+  directory = "serverless-functions"
