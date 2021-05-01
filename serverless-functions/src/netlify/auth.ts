@@ -1,9 +1,5 @@
-import { NetlifyContext } from './types';
+import { HandlerContext } from '@netlify/functions';
 
-interface IsAuthenticatedProps {
-  context: NetlifyContext;
-}
-
-export function isAuthenticated({ context }: IsAuthenticatedProps) {
+export function isAuthenticated(context: HandlerContext) {
   return typeof context.clientContext !== 'undefined' && 'identity' in context.clientContext;
 }

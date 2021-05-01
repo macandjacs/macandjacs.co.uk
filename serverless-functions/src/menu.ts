@@ -1,9 +1,8 @@
 require('dotenv').config();
 
-import { APIGatewayEvent } from 'aws-lambda';
+import { Handler } from '@netlify/functions';
 
 import { isAuthenticated } from './netlify/auth';
-import { NetlifyContext } from './netlify/types';
 
 import * as github from './lib/github';
 
@@ -14,11 +13,14 @@ const headers = {
   'Access-Control-Allow-Origin': '*'
 };
 
-export async function handler(event: APIGatewayEvent, context: NetlifyContext) {
+export const handler: Handler = async (event, context) => {
   if (event.httpMethod !== 'PUT') {
     return {
       statusCode: 404,
-      headers
+      headers,
+      body: JSON.stringify({
+        message: 'Not found'
+      })
     };
   }
 
@@ -31,10 +33,13 @@ export async function handler(event: APIGatewayEvent, context: NetlifyContext) {
     };
   }
 
-  if (!isAuthenticated({ context })) {
+  if (!isAuthenticated(context)) {
     return {
       statusCode: 401,
-      headers
+      headers,
+      body: JSON.stringify({
+        message: 'User not authenticated'
+      })
     };
   }
 
@@ -47,6 +52,9 @@ export async function handler(event: APIGatewayEvent, context: NetlifyContext) {
 
   return {
     statusCode: 200,
-    headers
+    headers,
+    body: JSON.stringify({
+      message: 'Menu uploaded'
+    })
   };
-}
+};

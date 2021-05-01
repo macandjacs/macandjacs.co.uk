@@ -2,13 +2,11 @@
 
 require('dotenv').config();
 
-import { APIGatewayEvent } from 'aws-lambda';
+import { Handler } from '@netlify/functions';
 
 import { getPosts } from './instagram/posts';
 import { isAuthenticated } from './netlify/auth';
 import { authenticate, fetchAccessToken, hasValidAccessToken } from './instagram/auth';
-
-import { NetlifyContext } from './netlify/types';
 
 const InstagramBasicDisplayApi = require('instagram-basic-display');
 
@@ -27,11 +25,14 @@ const headers = {
   'Access-Control-Allow-Origin': '*'
 };
 
-export async function handler(event: APIGatewayEvent, context: NetlifyContext) {
-  if (!isAuthenticated({ context })) {
+export const handler: Handler = async (event, context) => {
+  if (!isAuthenticated(context)) {
     return {
       statusCode: 401,
-      headers
+      headers,
+      body: JSON.stringify({
+        message: 'User not authenticated'
+      })
     };
   }
 
@@ -70,6 +71,9 @@ export async function handler(event: APIGatewayEvent, context: NetlifyContext) {
 
   return {
     statusCode: 404,
-    headers
+    headers,
+    body: JSON.stringify({
+      message: 'Not found'
+    })
   };
-}
+};

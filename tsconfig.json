@@ -3,6 +3,7 @@
     "allowJs": true,
     "baseUrl": "./",
     "esModuleInterop": true,
+    "isolatedModules": true,
     "jsx": "react",
     "module": "esnext",
     "moduleResolution": "node",
