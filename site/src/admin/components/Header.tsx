@@ -1,6 +1,8 @@
 import React from 'react';
 import netlifyIdentity, { User } from 'netlify-identity-widget';
 
+import logo from '../../assets/images/logo.svg';
+
 interface AuthenticatActionsProps {
   user: User;
 }
@@ -43,7 +45,7 @@ export function Header({ user }: HeaderProps) {
       <div className="flex flex-grow justify-start self-start lg:w-0">
         <a href="/" className="absolute">
           <span className="sr-only">Mac &amp; Jac's</span>
-          <img className="w-auto h-20" src="/assets/images/logo.svg" alt="" />
+          <img className="w-auto h-20" src={logo} alt="" />
         </a>
       </div>
       <div className="flex items-center justify-end md:flex-1 lg:w-0">{actions}</div>

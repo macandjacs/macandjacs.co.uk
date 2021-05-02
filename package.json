@@ -3,9 +3,10 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "concurrently \"yarn dev:site\" \"yarn dev:tunnel\"",
+    "dev": "concurrently \"yarn dev:site\" \"yarn dev:tunnel:ngrok\"",
     "dev:site": "vite",
-    "dev:tunnel": "../../Downloads/tunnelto.exe --port 3000 --subdomain macandjacs",
+    "dev:tunnel:ngrok": "../../Downloads/ngrok.exe http -subdomain=macandjacs 3000",
+    "dev:tunnel:tunnelto": "../../Downloads/tunnelto.exe --port 3000 --subdomain macandjacs",
     "build": "tsc --noEmit && yarn build:menu && yarn build:site",
     "build:menu": "node ./build/menu.mjs",
     "build:site": "vite build",
