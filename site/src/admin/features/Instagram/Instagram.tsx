@@ -1,21 +1,31 @@
 import { InfoAlert } from '@/admin/components/Alert/Info';
-import { NotificationContext } from '@/admin/contexts/notification';
-import React, { MutableRefObject, useCallback, useContext, useEffect, useState } from 'react';
+import { iNotification, NotificationContext, NotificationType } from '@/admin/contexts/notification';
+import React, { useCallback, useContext, useEffect, useState } from 'react';
 import { useQuery } from 'react-query';
 import { NetlifyContext } from '../../contexts/netlify';
 
 interface FetchLatestPostsProps {
   jwt: string | undefined;
-  setNotificationMessage(notification: string): void;
+  setNotification(notification: iNotification): void;
 }
 
 export function Instagram() {
+  const queryParams = new URLSearchParams(window.location.search);
   const { jwt } = useContext(NetlifyContext);
-  const { setNotificationMessage } = useContext(NotificationContext);
+  const { setNotification } = useContext(NotificationContext);
   const { isLoading, refetch } = useQuery('hasAccessToken', () => hasValidAccessToken(jwt), {
     enabled: false
   });
   const [isButtonEnabled, setIsButtonEnabled] = useState(true);
+  const lastStatusCode = queryParams.get('statusCode');
+
+  useEffect(() => {
+    if (lastStatusCode === '200') {
+      setNotification({ message: 'Instagram posts refreshed' });
+    } else if (lastStatusCode !== null) {
+      setNotification({ message: 'Unable to update Instagram feed', type: NotificationType.WARN });
+    }
+  }, [lastStatusCode]);
 
   useEffect(() => {
     if (jwt) {
@@ -27,7 +37,7 @@ export function Instagram() {
     async (ev: React.MouseEvent) => {
       ev.preventDefault();
       setIsButtonEnabled(false);
-      await onFetchLatestPosts({ jwt, setNotificationMessage });
+      await onFetchLatestPosts({ jwt, setNotification });
       setIsButtonEnabled(true);
     },
     [jwt]
@@ -92,7 +102,7 @@ async function hasValidAccessToken(jwt: string | undefined) {
   }
 }
 
-async function onFetchLatestPosts({ jwt, setNotificationMessage }: FetchLatestPostsProps) {
+async function onFetchLatestPosts({ jwt, setNotification }: FetchLatestPostsProps) {
   if (!jwt) {
     return;
   }
@@ -108,5 +118,5 @@ async function onFetchLatestPosts({ jwt, setNotificationMessage }: FetchLatestPo
 
   await instagramRes.json();
 
-  setNotificationMessage('Instagram posts retrieved');
+  setNotification({ message: 'Instagram posts refreshed' });
 }

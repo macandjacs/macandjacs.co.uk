@@ -25,6 +25,7 @@ These are required variables:
 
 | Name            | Purpose                                                         |
 | --------------- | --------------------------------------------------------------- |
+| ADMIN_URI       | The admin URI (used by Instagram after auth-check)              |
 | GITHUB_OWNER    | GH username of the mac-and-jacs repo                            |
 | GITHUB_REPO     | GH repo name of the mac-and-jacs repo                           |
 | GITHUB_TOKEN_ID | An id that identifies the GH access token in the token store    |

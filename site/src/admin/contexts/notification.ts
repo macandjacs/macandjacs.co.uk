@@ -1,13 +1,26 @@
 import React from 'react';
 
-interface ContextProps {
+export enum NotificationType {
+  SUCCESS = 'success',
+  WARN = 'warn'
+}
+
+export interface iNotification {
   message: string;
-  setNotificationMessage(message: string): void;
+  type?: NotificationType;
+}
+
+interface ContextProps {
+  notification: iNotification;
+  setNotification(notification: iNotification): void;
 }
 
 export const defaultState = {
-  message: '',
-  setNotificationMessage: () => {}
+  notification: {
+    message: '',
+    type: NotificationType.SUCCESS
+  },
+  setNotification: () => {}
 };
 
 export const NotificationContext = React.createContext<ContextProps>(defaultState);

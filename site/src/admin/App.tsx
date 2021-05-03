@@ -10,21 +10,30 @@ import { Notification } from './components/Notification';
 
 import { NetlifyContext } from './contexts/netlify';
 import { useForceUpdate } from './hooks/useForceUpdate';
-import { NotificationContext } from './contexts/notification';
+import {
+  iNotification,
+  NotificationContext,
+  defaultState as initalNotificationState,
+  NotificationType
+} from './contexts/notification';
 
 const queryClient = new QueryClient();
 
 function App() {
   const user = netlifyIdentity.currentUser();
   const forceUpdate = useForceUpdate();
-  const [jwt, setJwt] = useState<string>();
-  const [notification, setNotification] = useState<string>('');
+  const [jwt, setJwt] = useState(user?.token?.access_token);
+  const [notification, setNotification] = useState<iNotification>(initalNotificationState.notification);
+
+  const updateNotification = useCallback(({ message, type = NotificationType.SUCCESS }) => {
+    setNotification({ message, type });
+  }, []);
 
   if (!user) {
     netlifyIdentity.open();
   }
 
-  const onLogin = useCallback(async (user) => {
+  const onLogin = useCallback(async () => {
     setJwt(await netlifyIdentity.refresh());
     forceUpdate();
   }, []);
@@ -39,7 +48,6 @@ function App() {
   }, []);
 
   useEffect(() => {
-    netlifyIdentity.on('init', forceUpdate);
     netlifyIdentity.on('login', onLogin);
     netlifyIdentity.on('logout', forceUpdate);
 
@@ -61,7 +69,7 @@ function App() {
   ) : null;
 
   return (
-    <NotificationContext.Provider value={{ message: notification, setNotificationMessage: setNotification }}>
+    <NotificationContext.Provider value={{ notification, setNotification: updateNotification }}>
       <Notification />
       <QueryClientProvider client={queryClient}>
         <NetlifyContext.Provider value={{ jwt }}>
