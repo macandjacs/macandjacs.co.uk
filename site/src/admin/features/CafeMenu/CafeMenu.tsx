@@ -23,7 +23,7 @@ async function uploadMenu({ data, jwt }: UploadMenuProps) {
 
 export function CafeMenu() {
   const { jwt } = useContext(NetlifyContext);
-  const { setNotificationMessage } = useContext(NotificationContext);
+  const { setNotification } = useContext(NotificationContext);
   const { mutateAsync, isLoading } = useMutation(uploadMenu);
 
   const onDrop = useCallback(
@@ -37,7 +37,7 @@ export function CafeMenu() {
         const isSuccess = await mutateAsync({ jwt, data: contents });
 
         if (isSuccess) {
-          setNotificationMessage('Menu uploaded');
+          setNotification({ message: 'Menu uploaded' });
         }
       };
 
