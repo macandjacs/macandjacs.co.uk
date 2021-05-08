@@ -5,7 +5,6 @@ require('dotenv').config();
 import { Handler } from '@netlify/functions';
 
 import { getPosts } from './services/instagram/posts';
-import { isAuthenticated } from './services/netlify/auth';
 import { authenticate, fetchAccessToken, hasValidAccessToken } from './services/instagram/auth';
 
 const InstagramBasicDisplayApi = require('instagram-basic-display');
