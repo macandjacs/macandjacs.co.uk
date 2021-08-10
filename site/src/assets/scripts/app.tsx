@@ -1,5 +1,6 @@
-import React from 'react';
+import React, { ReactElement, useCallback, useState } from 'react';
 import ReactDOM from 'react-dom';
+import { PortalFunctionParams, PortalWithState } from 'react-portal';
 import { QueryClient, QueryClientProvider, useQuery } from 'react-query';
 
 const queryClient = new QueryClient();
@@ -10,16 +11,47 @@ interface Post {
   url: string;
 }
 
-export function InstagramPosts() {
+interface LightboxProps {
+  content?: ReactElement;
+  onDismiss(): void;
+}
+
+function Lightbox({ content, onDismiss }: LightboxProps) {
+  return (
+    <div className="fixed top-0 left-0 w-full h-full bg-primary-900 bg-opacity-90" onClick={onDismiss}>
+      <div className="flex items-center justify-center w-full h-full border-2">{content}</div>
+    </div>
+  );
+}
+
+export function InstagramPosts({ closePortal, isOpen, openPortal, portal }: PortalFunctionParams) {
   const { isLoading, error, data } = useQuery('instagramPosts', async () => {
     const igRes = await fetch('/instagram.json');
     return igRes.json();
   });
 
+  const [selectedImage, setSelectedImage] = useState<ReactElement>();
+
+  const onShowImage = useCallback(
+    (ev) => {
+      const { url } = ev.target.dataset;
+      setSelectedImage(
+        <img
+          src={url}
+          alt=""
+          className="object-contain max-w-md shadow-2xl cursor-pointer rounded-xl md:max-w-2xl"
+          onClick={closePortal}
+        />
+      );
+      !isOpen && openPortal(ev);
+    },
+    [isOpen, portal, openPortal]
+  );
+
   if (isLoading) {
     return (
       <svg
-        className="h-20 w-20 animate-spin text-primary-100 mx-auto my-10"
+        className="w-20 h-20 mx-auto my-10 animate-spin text-primary-100"
         fill="currentColor"
         viewBox="0 0 24 24"
         aria-hidden="true"
@@ -40,20 +72,29 @@ export function InstagramPosts() {
 
   const images = Object.entries<Post>(data).map(([id, post]) => (
     <div key={`ig-${id}`} className="col-auto">
-      <img src={`data:image/png;base64,${post.thumbnail}`} alt="" className="rounded-xl" />
+      <img
+        data-url={post.url}
+        src={`data:image/png;base64,${post.thumbnail}`}
+        alt=""
+        className="cursor-pointer rounded-xl"
+        onClick={onShowImage}
+      />
     </div>
   ));
 
   return (
-    <div className="max-w-7xl mx-4 xl:mx-auto mb-8 sm:mb-8">
-      <div className="grid grid-cols-3 sm:grid-cols-6 gap-2 sm:gap-6">{images}</div>
+    <div className="mx-4 mb-8 max-w-7xl xl:mx-auto sm:mb-8">
+      <div className="grid grid-cols-3 gap-2 sm:grid-cols-6 sm:gap-6">{images}</div>
+      {portal(<Lightbox content={selectedImage} onDismiss={closePortal} />)}
     </div>
   );
 }
 
 ReactDOM.render(
   <QueryClientProvider client={queryClient}>
-    <InstagramPosts />
+    <PortalWithState closeOnEsc closeOnOutsideClick>
+      {(props) => <InstagramPosts {...props} />}
+    </PortalWithState>
   </QueryClientProvider>,
   document.getElementById('instagram')
 );
