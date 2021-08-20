@@ -1,4 +1,4 @@
-import React, { ImgHTMLAttributes, ReactElement, ReactNode, useCallback, useEffect, useState } from 'react';
+import React, { ImgHTMLAttributes, useCallback, useEffect, useState } from 'react';
 
 export enum InstagramImageSize {
   FULL = 'full',
@@ -22,9 +22,14 @@ export function InstagramImage({
   const [loadedImage, setLoadedImage] = useState<JSX.Element | null>(null);
   const [image, setImage] = useState<JSX.Element | null>(null);
 
+  const handleOnFinishedLoading = useCallback(() => {
+    if (typeof onFinishedLoading === 'function') {
+      onFinishedLoading(true);
+    }
+  }, []);
+
   useEffect(() => {
     setImage(loadedImage);
-    if (typeof onFinishedLoading === 'function') onFinishedLoading(true);
   }, [loadedImage]);
 
   useEffect(() => {
@@ -37,7 +42,9 @@ export function InstagramImage({
 
       const b64Image = await imageRes.text();
 
-      setLoadedImage(<img {...attributes} src={`data:image/jpg;base64,${b64Image}`} data-id={id} />);
+      setLoadedImage(
+        <img {...attributes} src={`data:image/jpg;base64,${b64Image}`} onLoad={handleOnFinishedLoading} data-id={id} />
+      );
     }
 
     if (typeof placeholderImage !== 'undefined') setImage(placeholderImage);

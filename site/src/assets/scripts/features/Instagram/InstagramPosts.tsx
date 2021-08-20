@@ -1,4 +1,4 @@
-import React, { ReactElement, Suspense, useCallback, useState } from 'react';
+import React, { ReactElement, useCallback, useState } from 'react';
 import { PortalFunctionParams } from 'react-portal';
 import { useQuery } from 'react-query';
 
