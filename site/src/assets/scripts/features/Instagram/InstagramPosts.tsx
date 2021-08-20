@@ -6,12 +6,6 @@ import { Lightbox } from '../Lightbox';
 import { InstagramImage, InstagramImageSize } from './InstagramImage';
 import { InstagramPlaceholder } from './InstagramPlaceholder';
 
-interface Post {
-  caption: string;
-  thumbnail: string;
-  url: string;
-}
-
 export function InstagramPosts({ closePortal, isOpen, openPortal, portal }: PortalFunctionParams) {
   const { isLoading, error, data } = useQuery('instagramPosts', async () => {
     const igRes = await fetch('/instagram.json');
@@ -22,15 +16,22 @@ export function InstagramPosts({ closePortal, isOpen, openPortal, portal }: Port
 
   const onShowImage = useCallback(
     (ev) => {
-      const { id } = ev.target.dataset;
+      const { id, caption } = ev.target.dataset;
+      console.log(caption);
       setSelectedImage(
-        <InstagramImage
-          id={id}
-          alt=""
-          className="object-contain max-w-md shadow-2xl cursor-pointer rounded-xl md:max-w-2xl"
-          onClick={closePortal}
-          size={InstagramImageSize.FULL}
-        />
+        <div className="relative">
+          <InstagramImage
+            id={id}
+            alt={caption}
+            className="object-contain max-w-md shadow-2xl cursor-pointer rounded-xl md:max-w-2xl"
+            onClick={closePortal}
+            size={InstagramImageSize.FULL}
+            placeholderImage={<InstagramPlaceholder />}
+          />
+          <p className="absolute bottom-0 left-0 px-8 py-6 text-sm text-white shadow-2xl bg-primary-900 rounded-b-xl bg-opacity-80">
+            {caption}
+          </p>
+        </div>
       );
       !isOpen && openPortal(ev);
     },
@@ -51,6 +52,7 @@ export function InstagramPosts({ closePortal, isOpen, openPortal, portal }: Port
       <InstagramImage
         id={id}
         alt=""
+        data-caption={data[id].caption}
         className="rounded-xl"
         onClick={onShowImage}
         placeholderImage={<InstagramPlaceholder />}
