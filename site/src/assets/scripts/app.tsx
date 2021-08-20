@@ -76,8 +76,8 @@ export function InstagramPosts({ closePortal, isOpen, openPortal, portal }: Port
         data-url={post.url}
         src={`data:image/png;base64,${post.thumbnail}`}
         alt=""
-        className="cursor-pointer rounded-xl"
-        onClick={onShowImage}
+        className="rounded-xl"
+        // onClick={onShowImage}
       />
     </div>
   ));
