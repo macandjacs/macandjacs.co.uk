@@ -59,7 +59,7 @@ export function InstagramPosts({ closePortal, isOpen, openPortal, portal }: Port
     <div key={`ig-${id}`} className="col-auto">
       <InstagramImage
         alt=""
-        className="rounded-xl"
+        className="cursor-pointer rounded-xl"
         data-caption={data[id].caption}
         id={id}
         onClick={onShowImage}
