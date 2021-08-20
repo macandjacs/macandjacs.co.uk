@@ -7,6 +7,7 @@ export enum InstagramImageSize {
 
 interface InstagramImageProps extends ImgHTMLAttributes<HTMLImageElement> {
   id: string;
+  onFinishedLoading?(hasLoaded: true): void;
   placeholderImage?: JSX.Element;
   size?: InstagramImageSize;
 }
@@ -14,6 +15,7 @@ interface InstagramImageProps extends ImgHTMLAttributes<HTMLImageElement> {
 export function InstagramImage({
   id,
   placeholderImage,
+  onFinishedLoading,
   size = InstagramImageSize.THUMBNAIL,
   ...attributes
 }: InstagramImageProps) {
@@ -22,6 +24,7 @@ export function InstagramImage({
 
   useEffect(() => {
     setImage(loadedImage);
+    if (typeof onFinishedLoading === 'function') onFinishedLoading(true);
   }, [loadedImage]);
 
   useEffect(() => {

@@ -7,6 +7,7 @@ import { InstagramImage, InstagramImageSize } from './InstagramImage';
 import { InstagramPlaceholder } from './InstagramPlaceholder';
 
 export function InstagramPosts({ closePortal, isOpen, openPortal, portal }: PortalFunctionParams) {
+  const [hasLoadedLargeImage, setHasLoadedLargeImage] = useState(false);
   const { isLoading, error, data } = useQuery('instagramPosts', async () => {
     const igRes = await fetch('/instagram.json');
     return igRes.json();
@@ -17,20 +18,23 @@ export function InstagramPosts({ closePortal, isOpen, openPortal, portal }: Port
   const onShowImage = useCallback(
     (ev) => {
       const { id, caption } = ev.target.dataset;
-      console.log(caption);
+      setHasLoadedLargeImage(false);
       setSelectedImage(
         <div className="relative">
           <InstagramImage
-            id={id}
             alt={caption}
             className="object-contain max-w-md shadow-2xl cursor-pointer rounded-xl md:max-w-2xl"
+            id={id}
             onClick={closePortal}
-            size={InstagramImageSize.FULL}
+            onFinishedLoading={setHasLoadedLargeImage}
             placeholderImage={<InstagramPlaceholder />}
+            size={InstagramImageSize.FULL}
           />
-          <p className="absolute bottom-0 left-0 px-8 py-6 text-sm text-white shadow-2xl bg-primary-900 rounded-b-xl bg-opacity-80">
-            {caption}
-          </p>
+          {hasLoadedLargeImage && (
+            <p className="absolute bottom-0 left-0 px-8 py-6 text-sm text-white shadow-2xl bg-primary-900 rounded-b-xl bg-opacity-80">
+              {caption}
+            </p>
+          )}
         </div>
       );
       !isOpen && openPortal(ev);
@@ -50,10 +54,10 @@ export function InstagramPosts({ closePortal, isOpen, openPortal, portal }: Port
   const images = Object.keys(data).map((id) => (
     <div key={`ig-${id}`} className="col-auto">
       <InstagramImage
-        id={id}
         alt=""
-        data-caption={data[id].caption}
         className="rounded-xl"
+        data-caption={data[id].caption}
+        id={id}
         onClick={onShowImage}
         placeholderImage={<InstagramPlaceholder />}
       />
