@@ -14,7 +14,6 @@ type Posts = Record<InstagramId, Post>;
 
 type Post = {
   caption: string;
-  thumbnail: string;
   url: string;
 };
 
@@ -48,10 +47,10 @@ export async function getPosts({ ig, longLifeToken }: GetPostsProps) {
 
     const thumbnail = await getThumbnail(imageBuffer);
 
-    igPosts[media.id] = { caption: media.caption, url: image, thumbnail: thumbnail.toString('base64') };
+    igPosts[media.id] = { caption: media.caption, url: image };
 
-    files[`${igPath}/thumbnail.jpg`] = thumbnail.toString('utf8');
-    files[`${igPath}/full.jpg`] = imageBuffer.toString('utf8');
+    files[`${igPath}/thumbnail.jpg`] = thumbnail.toString('base64');
+    files[`${igPath}/full.jpg`] = imageBuffer.toString('base64');
   }
 
   await github.push({
