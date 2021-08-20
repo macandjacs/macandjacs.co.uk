@@ -6,8 +6,30 @@ import { Lightbox } from '../Lightbox';
 import { InstagramImage, InstagramImageSize } from './InstagramImage';
 import { InstagramPlaceholder } from './InstagramPlaceholder';
 
-export function InstagramPosts({ closePortal, isOpen, openPortal, portal }: PortalFunctionParams) {
+function FullImage({ caption, closePortal, id }: { caption: string; closePortal: () => void; id: string }) {
   const [hasLoadedLargeImage, setHasLoadedLargeImage] = useState(false);
+
+  return (
+    <div className="relative">
+      <InstagramImage
+        alt={caption}
+        className="object-contain max-w-md shadow-2xl cursor-pointer rounded-xl md:max-w-2xl"
+        id={id}
+        onClick={closePortal}
+        onFinishedLoading={setHasLoadedLargeImage}
+        placeholderImage={<InstagramPlaceholder />}
+        size={InstagramImageSize.FULL}
+      />
+      {hasLoadedLargeImage && (
+        <p className="absolute bottom-0 left-0 px-8 py-6 text-sm text-white shadow-2xl bg-primary-900 rounded-b-xl bg-opacity-80">
+          {caption}
+        </p>
+      )}
+    </div>
+  );
+}
+
+export function InstagramPosts({ closePortal, isOpen, openPortal, portal }: PortalFunctionParams) {
   const { isLoading, error, data } = useQuery('instagramPosts', async () => {
     const igRes = await fetch('/instagram.json');
     return igRes.json();
@@ -18,25 +40,7 @@ export function InstagramPosts({ closePortal, isOpen, openPortal, portal }: Port
   const onShowImage = useCallback(
     (ev) => {
       const { id, caption } = ev.target.dataset;
-      setHasLoadedLargeImage(false);
-      setSelectedImage(
-        <div className="relative">
-          <InstagramImage
-            alt={caption}
-            className="object-contain max-w-md shadow-2xl cursor-pointer rounded-xl md:max-w-2xl"
-            id={id}
-            onClick={closePortal}
-            onFinishedLoading={setHasLoadedLargeImage}
-            placeholderImage={<InstagramPlaceholder />}
-            size={InstagramImageSize.FULL}
-          />
-          {hasLoadedLargeImage && (
-            <p className="absolute bottom-0 left-0 px-8 py-6 text-sm text-white shadow-2xl bg-primary-900 rounded-b-xl bg-opacity-80">
-              {caption}
-            </p>
-          )}
-        </div>
-      );
+      setSelectedImage(<FullImage caption={caption} closePortal={closePortal} id={id} />);
       !isOpen && openPortal(ev);
     },
     [isOpen, portal, openPortal]
