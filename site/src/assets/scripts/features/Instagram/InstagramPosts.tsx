@@ -13,7 +13,7 @@ function FullImage({ caption, closePortal, id }: { caption: string; closePortal:
     <div className="relative">
       <InstagramImage
         alt={caption}
-        className="object-contain max-w-md shadow-2xl cursor-pointer rounded-xl md:max-w-2xl"
+        className="object-contain max-w-sm shadow-2xl cursor-pointer rounded-xl md:max-w-2xl"
         id={id}
         onClick={closePortal}
         onFinishedLoading={setHasLoadedLargeImage}
