@@ -13,9 +13,11 @@
 
 ## Development
 
-Run `yarn start`.
+Run `yarn dev`.
 
 A `netlify dev` process will setup the project - front-end compiled using `vitejs`, serverless functions use TypeScript.
+
+Navigate to https://localhost:3000.
 
 ### Environment variables
 
