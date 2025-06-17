@@ -69,8 +69,8 @@ export function InstagramPosts({ closePortal, isOpen, openPortal, portal }: Port
   ));
 
   return (
-    <div className="mx-4 mb-8 max-w-7xl xl:mx-auto sm:mb-8">
-      <div className="grid grid-cols-3 gap-2 sm:grid-cols-6 sm:gap-6">{images}</div>
+    <div className="mx-4 mb-8 max-w-6xl xl:mx-auto sm:mb-8">
+      <div className="grid grid-cols-3 gap-2 sm:grid-cols-5">{images}</div>
       {portal(<Lightbox content={selectedImage} onDismiss={closePortal} />)}
     </div>
   );
